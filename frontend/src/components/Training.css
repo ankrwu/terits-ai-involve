@@ -1,0 +1,448 @@
+.training-container {
+  background: #16213e;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #0f3460;
+  min-width: 280px;
+}
+
+.training-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.training-header h3 {
+  color: #eaeaea;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.connection-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #a0a0a0;
+}
+
+.connection-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.connection-dot.connected {
+  background: #00f000;
+  box-shadow: 0 0 8px #00f000;
+}
+
+.connection-dot.disconnected {
+  background: #f00000;
+  box-shadow: 0 0 8px #f00000;
+}
+
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  background: rgba(240, 0, 0, 0.1);
+  border: 1px solid #f00000;
+  border-radius: 8px;
+  color: #ff6b6b;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.error-icon {
+  font-size: 16px;
+}
+
+/* 进度条 */
+.training-progress {
+  margin-bottom: 20px;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  color: #a0a0a0;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.progress-value {
+  color: #eaeaea;
+}
+
+.progress-bar {
+  height: 12px;
+  background: #0a0a15;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #e94560, #ff6b9d);
+  border-radius: 6px;
+  transition: width 0.3s ease;
+}
+
+.progress-percent {
+  text-align: right;
+  color: #e94560;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* 统计信息 */
+.training-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.stat-item {
+  background: #0f3460;
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+}
+
+.stat-label {
+  display: block;
+  color: #a0a0a0;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  color: #eaeaea;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.stat-value.best {
+  color: #e94560;
+}
+
+/* 状态显示 */
+.training-status {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.status-badge.idle {
+  background: #0f3460;
+  color: #a0a0a0;
+}
+
+.status-badge.training {
+  background: rgba(0, 240, 0, 0.2);
+  color: #00f000;
+}
+
+.status-badge.paused {
+  background: rgba(240, 160, 0, 0.2);
+  color: #f0a000;
+}
+
+.status-badge.stopped {
+  background: rgba(240, 0, 0, 0.2);
+  color: #f00000;
+}
+
+.status-badge.completed {
+  background: rgba(0, 240, 240, 0.2);
+  color: #00f0f0;
+}
+
+/* 控制按钮 */
+.training-controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.control-btn {
+  flex: 1;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.control-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.control-btn.start {
+  background: #00f000;
+  color: #000;
+}
+
+.control-btn.start:hover:not(:disabled) {
+  background: #00d000;
+  box-shadow: 0 0 15px rgba(0, 240, 0, 0.3);
+}
+
+.control-btn.pause {
+  background: #f0a000;
+  color: #000;
+}
+
+.control-btn.pause:hover:not(:disabled) {
+  background: #d09000;
+}
+
+.control-btn.resume {
+  background: #00f0f0;
+  color: #000;
+}
+
+.control-btn.resume:hover:not(:disabled) {
+  background: #00d0d0;
+}
+
+.control-btn.stop {
+  background: #f00000;
+  color: #fff;
+}
+
+.control-btn.stop:hover:not(:disabled) {
+  background: #d00000;
+}
+
+/* 配置区域 */
+.training-config {
+  border-top: 1px solid #0f3460;
+  padding-top: 15px;
+}
+
+/* 模型操作按钮 */
+.model-actions {
+  margin-bottom: 15px;
+}
+
+.control-btn.save {
+  width: 100%;
+  background: #9b59b6;
+  color: #fff;
+}
+
+.control-btn.save:hover:not(:disabled) {
+  background: #8e44ad;
+}
+
+/* 演示区域 */
+.demo-section {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #0f3460;
+}
+
+.demo-section h4 {
+  color: #eaeaea;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.model-select {
+  margin-bottom: 10px;
+}
+
+.model-select select {
+  width: 100%;
+  padding: 10px;
+  background: #0a0a15;
+  border: 1px solid #0f3460;
+  border-radius: 6px;
+  color: #eaeaea;
+  font-size: 14px;
+}
+
+.model-select select:focus {
+  outline: none;
+  border-color: #e94560;
+}
+
+.demo-controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.demo-status {
+  text-align: center;
+}
+
+.config-toggle {
+  width: 100%;
+  padding: 8px;
+  background: transparent;
+  border: 1px solid #0f3460;
+  border-radius: 6px;
+  color: #a0a0a0;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.config-toggle:hover {
+  background: #0f3460;
+  color: #eaeaea;
+}
+
+.config-form {
+  margin-top: 15px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.config-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.config-item label {
+  font-size: 12px;
+  color: #a0a0a0;
+}
+
+.config-item input {
+  padding: 8px;
+  background: #0a0a15;
+  border: 1px solid #0f3460;
+  border-radius: 6px;
+  color: #eaeaea;
+  font-size: 14px;
+}
+
+.config-item input:focus {
+  outline: none;
+  border-color: #e94560;
+}
+
+.config-item input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 演示区域 */
+.demo-section {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #0f3460;
+}
+
+.demo-section h4 {
+  color: #eaeaea;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.model-select {
+  margin-bottom: 10px;
+}
+
+.model-select select {
+  width: 100%;
+  padding: 10px;
+  background: #0a0a15;
+  border: 1px solid #0f3460;
+  border-radius: 6px;
+  color: #eaeaea;
+  font-size: 14px;
+}
+
+.model-select select:focus {
+  outline: none;
+  border-color: #e94560;
+}
+
+.demo-controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.demo-status {
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* 速度调节 */
+.speed-control {
+  margin-top: 15px;
+  padding: 10px;
+  background: #0a0a15;
+  border-radius: 8px;
+}
+
+.speed-control label {
+  display: block;
+  color: #eaeaea;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.speed-control input[type="range"] {
+  width: 100%;
+  height: 6px;
+  background: #0f3460;
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+}
+
+.speed-control input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  background: #e94560;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.speed-control input[type="range"]::-webkit-slider-thumb:hover {
+  background: #ff6b9d;
+  transform: scale(1.1);
+}
+
+.speed-control input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: #e94560;
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+}
+
+.speed-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #666;
+}

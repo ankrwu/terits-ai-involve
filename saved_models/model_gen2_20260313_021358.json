@@ -1,0 +1,28 @@
+{
+  "name": "model_gen2_20260313_021358",
+  "chromosome": {
+    "id": "590022",
+    "weights": {
+      "lines_cleared": -0.000506206170380219,
+      "holes": -0.06182797326196948,
+      "bumpiness": -0.14852852330229963,
+      "aggregate_height": -0.7167375006183767,
+      "complete_lines": -0.41646341310990276,
+      "max_height": -0.12295210421587718,
+      "wells": -0.309856489248036
+    },
+    "fitness": 11190.0,
+    "generation": 1
+  },
+  "generation": 2,
+  "fitness": 11190.0,
+  "stats": {
+    "best_fitness": 11190.0,
+    "best_lines": 11190.0,
+    "best_score": 700333.3333333334,
+    "total_games": 387,
+    "start_time": 1773339199.2609565,
+    "last_update": 1773339216.8437319
+  },
+  "saved_at": "2026-03-13T02:13:58.840182"
+}

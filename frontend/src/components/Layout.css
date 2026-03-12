@@ -1,0 +1,186 @@
+.layout-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #1a1a2e;
+}
+
+/* Header */
+.layout-header {
+  background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+  padding: 20px 30px;
+  border-bottom: 2px solid #e94560;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.header-content {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.header-title {
+  color: #eaeaea;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.title-icon {
+  font-size: 32px;
+}
+
+.header-subtitle {
+  color: #a0a0a0;
+  font-size: 14px;
+}
+
+/* Main */
+.layout-main {
+  flex: 1;
+  padding: 30px;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  gap: 30px;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.main-sidebar {
+  width: 320px;
+  flex-shrink: 0;
+}
+
+/* Footer */
+.layout-footer {
+  background: #16213e;
+  padding: 15px 30px;
+  border-top: 1px solid #0f3460;
+}
+
+.footer-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  text-align: center;
+  color: #666;
+  font-size: 12px;
+}
+
+/* Tab Layout */
+.tab-layout {
+  width: 100%;
+}
+
+.tab-header {
+  display: flex;
+  gap: 4px;
+  background: #0f3460;
+  padding: 4px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.tab-button {
+  flex: 1;
+  padding: 12px 24px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: #a0a0a0;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.tab-button:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #eaeaea;
+}
+
+.tab-button.active {
+  background: #e94560;
+  color: #fff;
+}
+
+.tab-icon {
+  font-size: 16px;
+}
+
+.tab-content {
+  background: #16213e;
+  border-radius: 12px;
+  padding: 24px;
+  border: 1px solid #0f3460;
+}
+
+/* Card */
+.card {
+  background: #16213e;
+  border-radius: 12px;
+  border: 1px solid #0f3460;
+  overflow: hidden;
+}
+
+.card-title {
+  padding: 16px 20px;
+  margin: 0;
+  border-bottom: 1px solid #0f3460;
+  color: #eaeaea;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.card-content {
+  padding: 20px;
+}
+
+/* Grid */
+.grid-container {
+  display: grid;
+}
+
+/* 响应式 */
+@media (max-width: 1024px) {
+  .layout-main {
+    flex-direction: column;
+  }
+  
+  .main-sidebar {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .layout-header {
+    padding: 15px 20px;
+  }
+  
+  .header-title {
+    font-size: 22px;
+  }
+  
+  .layout-main {
+    padding: 20px;
+  }
+  
+  .tab-header {
+    flex-direction: column;
+  }
+  
+  .tab-button {
+    width: 100%;
+  }
+}

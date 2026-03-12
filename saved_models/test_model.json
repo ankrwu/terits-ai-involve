@@ -1,0 +1,28 @@
+{
+  "name": "test_model",
+  "chromosome": {
+    "id": "749712",
+    "weights": {
+      "lines_cleared": -0.3478371901669144,
+      "holes": -0.26781458330834385,
+      "bumpiness": -0.46139631395230785,
+      "aggregate_height": -0.44068913351739014,
+      "complete_lines": 0.0443197797877839,
+      "max_height": 0.4562556905951938,
+      "wells": 0.6347392245860977
+    },
+    "fitness": 778.0,
+    "generation": 2
+  },
+  "generation": 2,
+  "fitness": 778.0,
+  "stats": {
+    "best_fitness": 778.0,
+    "best_lines": 778.0,
+    "best_score": 2300.0,
+    "total_games": 15,
+    "start_time": 1773336742.388807,
+    "last_update": 1773336743.1151862
+  },
+  "saved_at": "2026-03-13T01:32:39.529551"
+}
