@@ -100,6 +100,19 @@ class Board:
         self.grid = new_grid
         return lines_cleared
     
+    def get_complete_lines(self) -> List[int]:
+        """
+        返回所有完整行的行号列表（从顶部开始计数，0为第一行）
+        
+        Returns:
+            完整行的行号列表
+        """
+        complete_lines = []
+        for i, row in enumerate(self.grid):
+            if self.EMPTY not in row:
+                complete_lines.append(i)
+        return complete_lines
+    
     def get_drop_position(self, blocks: List[Tuple[int, int]], start_x: int) -> int:
         """
         获取方块硬降后的Y坐标

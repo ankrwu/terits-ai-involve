@@ -58,6 +58,9 @@ class Game:
         # 统计
         self.pieces_placed = 0
         self.move_count = 0
+        
+        # 上次消除的行（用于特效）
+        self._last_clearing_lines: List[int] = []
     
     def start(self) -> None:
         """开始新游戏"""
@@ -214,6 +217,9 @@ class Game:
         self.board.place_piece(blocks, self.piece_x, self.piece_y, color_value)
         self.pieces_placed += 1
         
+        # 记录消除的行（用于特效）
+        self._last_clearing_lines = self.board.get_complete_lines()
+        
         # 消除行
         lines = self.board.clear_lines()
         if lines > 0:
@@ -222,6 +228,9 @@ class Game:
             
             # 升级（每10行升一级）
             self.level = self.lines_cleared // 10 + 1
+        else:
+            # 没有消除行，清空记录
+            self._last_clearing_lines = []
         
         # 生成新方块
         self._spawn_piece()
@@ -264,6 +273,8 @@ class Game:
             'level': self.level,
             'state': self.state.value,
             'pieces_placed': self.pieces_placed,
+            'ghost_y': self.get_ghost_position() if self.current_piece else None,
+            'clearing_lines': self._last_clearing_lines,
         }
     
     def get_ghost_position(self) -> int:

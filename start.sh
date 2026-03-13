@@ -3,8 +3,6 @@
 # AI俄罗斯方块训练系统启动脚本
 # 使用方法: ./start.sh
 
-set -e
-
 # 项目目录
 PROJECT_DIR="$(cd "$(dirname "$0")" && pwd)"
 BACKEND_PORT=8080
@@ -31,9 +29,9 @@ fi
 
 # 关闭旧进程
 echo -e "${YELLOW}关闭旧进程...${NC}"
-pkill -f "uvicorn backend" 2>/dev/null || true
-pkill -f "react-scripts" 2>/dev/null || true
-sleep 1
+pkill -9 -f "uvicorn backend" 2>/dev/null || true
+pkill -9 -f "react-scripts" 2>/dev/null || true
+sleep 2
 
 # 启动后端
 echo -e "${GREEN}启动后端服务 (端口 $BACKEND_PORT)...${NC}"
@@ -44,15 +42,19 @@ BACKEND_PID=$!
 echo "后端PID: $BACKEND_PID"
 
 # 等待后端启动
-sleep 3
-
-# 检查后端
-if curl -s http://localhost:$BACKEND_PORT/ > /dev/null; then
-    echo -e "${GREEN}✓ 后端启动成功${NC}"
-else
-    echo -e "${RED}✗ 后端启动失败，请检查日志: /tmp/terits_backend.log${NC}"
-    exit 1
-fi
+echo -e "${YELLOW}等待后端启动...${NC}"
+for i in {1..30}; do
+    if curl -s http://localhost:$BACKEND_PORT/ > /dev/null 2>&1; then
+        echo -e "${GREEN}✓ 后端启动成功${NC}"
+        break
+    fi
+    if [ $i -eq 30 ]; then
+        echo -e "${RED}✗ 后端启动超时，请检查日志: /tmp/terits_backend.log${NC}"
+        tail -20 /tmp/terits_backend.log
+        exit 1
+    fi
+    sleep 1
+done
 
 # 启动前端
 echo -e "${GREEN}启动前端服务 (端口 $FRONTEND_PORT)...${NC}"
@@ -69,15 +71,18 @@ echo "前端PID: $FRONTEND_PID"
 
 # 等待前端启动
 echo -e "${YELLOW}等待前端编译...${NC}"
-sleep 20
-
-# 检查前端
-if curl -s http://localhost:$FRONTEND_PORT > /dev/null 2>&1; then
-    echo -e "${GREEN}✓ 前端启动成功${NC}"
-else
-    echo -e "${RED}✗ 前端启动失败，请检查日志: /tmp/terits_frontend.log${NC}"
-    echo -e "${YELLOW}提示: 如果端口被占用，请修改 .env 文件中的 PORT 值${NC}"
-fi
+for i in {1..60}; do
+    if curl -s http://localhost:$FRONTEND_PORT > /dev/null 2>&1; then
+        echo -e "${GREEN}✓ 前端启动成功${NC}"
+        break
+    fi
+    if [ $i -eq 60 ]; then
+        echo -e "${RED}✗ 前端启动超时，请检查日志: /tmp/terits_frontend.log${NC}"
+        tail -20 /tmp/terits_frontend.log
+        exit 1
+    fi
+    sleep 1
+done
 
 echo ""
 echo -e "${GREEN}================================${NC}"

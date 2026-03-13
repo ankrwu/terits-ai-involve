@@ -39,6 +39,108 @@
   box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.1);
 }
 
+/* 幽灵方块样式 */
+.game-cell.ghost {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+}
+
+/* 消除行动画 */
+.game-row.clearing {
+  animation: lineClear 0.2s ease-out;
+}
+
+.game-row.clearing .game-cell.filled {
+  background: white !important;
+  box-shadow: 0 0 15px white;
+}
+
+@keyframes lineClear {
+  0% {
+    transform: scaleX(1);
+    filter: brightness(1.5);
+  }
+  50% {
+    transform: scaleX(1.02);
+    filter: brightness(2.5);
+  }
+  100% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+}
+
+/* ==================== 方块动画 ==================== */
+
+/* 方块产生动画 - 从上方淡入并缩放 */
+.game-cell.piece-spawn {
+  animation: pieceSpawn 0.15s ease-out;
+}
+
+@keyframes pieceSpawn {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) translateY(-10px);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.1) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* 方块旋转动画 */
+.game-cell.piece-rotate {
+  animation: pieceRotate 0.1s ease-out;
+}
+
+@keyframes pieceRotate {
+  0% {
+    transform: scale(0.9) rotate(-15deg);
+  }
+  50% {
+    transform: scale(1.05) rotate(5deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* 方块移动动画 - 通过CSS transition实现 */
+.game-cell.piece-move {
+  transition: transform 0.05s ease-out, background-color 0.05s;
+}
+
+/* 方块锁定动画 - 短暂闪烁 */
+.game-cell.piece-lock {
+  animation: pieceLock 0.25s ease-out;
+}
+
+@keyframes pieceLock {
+  0% {
+    filter: brightness(1);
+    box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.1);
+  }
+  30% {
+    filter: brightness(2);
+    box-shadow: 0 0 20px currentColor;
+  }
+  100% {
+    filter: brightness(1);
+    box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* 方块下落时的轻微震动效果 */
+.game-cell.filled {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.1);
+  transition: transform 0.05s ease-out, background-color 0.08s ease;
+}
+
 .game-sidebar {
   display: flex;
   flex-direction: column;

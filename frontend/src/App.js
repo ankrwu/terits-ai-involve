@@ -3,7 +3,26 @@ import Layout from './components/Layout';
 import Game from './components/Game';
 import Training from './components/Training';
 import * as api from './services/api';
+import { TETROMINOES } from './hooks/useTetris';
 import './App.css';
+
+// 旋转矩阵函数
+function rotateMatrix(matrix, times = 1) {
+  if (!matrix || !matrix.length) return matrix;
+  let result = matrix;
+  for (let t = 0; t < times; t++) {
+    const rows = result.length;
+    const cols = result[0].length;
+    const rotated = Array(cols).fill(null).map(() => Array(rows).fill(0));
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        rotated[c][rows - 1 - r] = result[r][c];
+      }
+    }
+    result = rotated;
+  }
+  return result;
+}
 
 function App() {
   // 游戏状态 - 用于显示
@@ -13,6 +32,10 @@ function App() {
     lines: 0,
     level: 1,
     gameStatus: 'idle',
+    nextPiece: null,
+    currentPiece: null,
+    ghostY: null,
+    clearingLines: [],
   });
 
   // 训练状态
@@ -134,12 +157,36 @@ function App() {
         
         // 更新游戏显示
         if (status.is_running && status.state) {
+          // 转换下一个方块数据
+          const nextPieceType = status.state.next_piece?.type;
+          const nextPiece = nextPieceType && TETROMINOES[nextPieceType] ? {
+            type: nextPieceType,
+            shape: TETROMINOES[nextPieceType].shape,
+            color: TETROMINOES[nextPieceType].color,
+          } : null;
+          
+          // 转换当前方块数据（根据旋转次数计算实际形状）
+          const currentPieceData = status.state.current_piece;
+          const baseShape = currentPieceData?.type && TETROMINOES[currentPieceData.type]?.shape;
+          const rotatedShape = baseShape ? rotateMatrix(baseShape, currentPieceData?.rotation || 0) : null;
+          const currentPiece = currentPieceData?.type && rotatedShape ? {
+            type: currentPieceData.type,
+            shape: rotatedShape,
+            color: TETROMINOES[currentPieceData.type].color,
+            position: { x: currentPieceData.x, y: currentPieceData.y },
+            rotation: currentPieceData.rotation,
+          } : null;
+          
           setGameState({
             board: status.state.board,
             score: status.state.score || 0,
             lines: status.state.lines || 0,
             level: status.state.level || 1,
             gameStatus: status.state.state || 'playing',
+            nextPiece,
+            currentPiece,
+            ghostY: status.state.ghost_y,
+            clearingLines: status.state.clearing_lines || [],
           });
         }
       } catch (e) {
@@ -249,12 +296,14 @@ function App() {
     >
       <Game
         board={gameState.board}
-        currentPiece={null}
-        nextPiece={null}
+        currentPiece={gameState.currentPiece}
+        nextPiece={gameState.nextPiece}
         score={gameState.score}
         lines={gameState.lines}
         level={gameState.level}
         gameStatus={gameState.gameStatus}
+        ghostY={gameState.ghostY}
+        clearingLines={gameState.clearingLines}
       />
     </Layout>
   );
